@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peak Pro Roofing | Professional Roofing Services</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary:      #0D1117;
+            --secondary:    #161B22;
+            --accent:       #F97316;
+            --accent-dark:  #EA6C0C;
+            --white:        #FFFFFF;
+            --light:        #F8FAFC;
+            --gray:         #64748B;
+            --gray-light:   #E2E8F0;
+            --text:         #1E293B;
+            --muted:        #94A3B8;
+            --border:       #2D3748;
+        }
+
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; color: var(--text); overflow-x: hidden; background: #fff; }
+        h1, h2, h3, h4 { font-family: 'Oswald', sans-serif; line-height: 1.1; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; height: auto; display: block; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .section { padding: 88px 0; }
+        .section-dark { background: var(--primary); color: #fff; }
+        .section-light { background: var(--light); }
+
+        /* TAG */
+        .tag {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 12px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: .1em; color: var(--accent); margin-bottom: 14px;
+        }
+        .tag::before { content:''; width:22px; height:2px; background:var(--accent); }
+
+        /* SECTION TITLES */
+        .sec-title { font-size: clamp(30px,4vw,46px); font-weight:700; margin-bottom:14px; }
+        .sec-title span { color: var(--accent); }
+        .sec-sub { font-size:16px; color:var(--gray); line-height:1.75; max-width:600px; }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 14px 28px; border-radius: 6px; font-size: 15px;
+            font-weight: 600; cursor: pointer; border: 2px solid transparent;
+            transition: all .2s ease; font-family: inherit;
+        }
+        .btn-orange  { background:var(--accent);  color:#fff; border-color:var(--accent); }
+        .btn-orange:hover { background:var(--accent-dark); border-color:var(--accent-dark); transform:translateY(-1px); }
+        .btn-ghost   { background:transparent; color:#fff; border-color:rgba(255,255,255,.45); }
+        .btn-ghost:hover { border-color:#fff; background:rgba(255,255,255,.08); }
+        .btn-dark    { background:var(--primary); color:#fff; border-color:var(--primary); }
+        .btn-dark:hover { background:#1a2234; }
+
+        /* ===================== TOP BAR ===================== */
+        .topbar {
+            background: var(--primary); color: var(--muted);
+            font-size: 13px; padding: 9px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .topbar .container { display:flex; justify-content:space-between; align-items:center; }
+        .topbar-left, .topbar-right { display:flex; align-items:center; gap:24px; }
+        .topbar a { display:flex; align-items:center; gap:6px; color:var(--muted); transition:color .2s; }
+        .topbar a:hover { color:var(--accent); }
+        .topbar-right a { color:var(--accent); font-weight:600; }
+
+        /* ===================== NAV ===================== */
+        .nav {
+            background: rgba(13,17,23,.97); backdrop-filter:blur(20px);
+            padding: 15px 0; position: sticky; top: 0; z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-inner { display:flex; align-items:center; justify-content:space-between; }
+        .logo {
+            display:flex; align-items:center; gap:10px;
+            font-family:'Oswald',sans-serif; font-size:21px; font-weight:700; color:#fff;
+        }
+        .logo-icon {
+            width:40px; height:40px; background:var(--accent); border-radius:8px;
+            display:flex; align-items:center; justify-content:center; font-size:20px;
+        }
+        .logo span { color:var(--accent); }
+        .nav-links { display:flex; align-items:center; gap:30px; }
+        .nav-links a {
+            color:rgba(255,255,255,.7); font-size:14px; font-weight:500; transition:color .2s;
+            position:relative; padding-bottom:2px;
+        }
+        .nav-links a::after {
+            content:''; position:absolute; bottom:0; left:0; width:0; height:2px;
+            background:var(--accent); transition:width .2s;
+        }
+        .nav-links a:hover { color:#fff; }
+        .nav-links a:hover::after { width:100%; }
+        .nav-right { display:flex; align-items:center; gap:18px; }
+        .nav-phone { color:#fff; font-weight:600; font-size:14px; display:flex; align-items:center; gap:6px; }
+
+        /* ===================== HERO ===================== */
+        .hero {
+            position:relative; min-height:92vh;
+            display:flex; align-items:center; overflow:hidden;
+            background: var(--primary);
+        }
+        .hero-bg {
+            position:absolute; inset:0;
+            background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1920&q=80');
+            background-size:cover; background-position:center; opacity:.3;
+        }
+        .hero-grad {
+            position:absolute; inset:0;
+            background: linear-gradient(120deg, rgba(13,17,23,.97) 45%, rgba(249,115,22,.12) 100%);
+        }
+        .hero-inner {
+            position:relative; z-index:2;
+            padding: 80px 24px 180px; max-width:1200px; margin:0 auto; width:100%;
+        }
+        .hero-badge {
+            display:inline-flex; align-items:center; gap:8px;
+            background:rgba(249,115,22,.12); border:1px solid rgba(249,115,22,.3);
+            color:var(--accent); padding:8px 18px; border-radius:100px;
+            font-size:13px; font-weight:600; margin-bottom:26px;
+        }
+        .badge-dot {
+            width:7px; height:7px; background:var(--accent); border-radius:50%;
+            animation: pulse 1.6s infinite;
+        }
+        @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.4)} }
+        .hero h1 {
+            font-size: clamp(50px,6.5vw,86px); color:#fff;
+            text-transform:uppercase; margin-bottom:20px; max-width:700px;
+        }
+        .hero h1 span { color:var(--accent); }
+        .hero-sub { font-size:18px; color:rgba(255,255,255,.68); line-height:1.75; max-width:560px; margin-bottom:36px; }
+        .hero-cta { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:44px; }
+        .hero-trust { display:flex; align-items:center; gap:28px; flex-wrap:wrap; }
+        .trust-pill {
+            display:flex; align-items:center; gap:10px;
+            background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1);
+            padding:10px 16px; border-radius:8px;
+        }
+        .trust-icon { font-size:18px; }
+        .trust-label { font-size:13px; font-weight:600; color:#fff; line-height:1.3; }
+        .trust-sub { font-size:11px; color:var(--muted); }
+
+        /* HERO STATS BAR */
+        .hero-statsbar {
+            position:absolute; bottom:0; left:0; right:0; z-index:2;
+            background:rgba(22,27,34,.95); border-top:1px solid var(--border);
+        }
+        .hero-statsbar .container { display:grid; grid-template-columns:repeat(4,1fr); }
+        .hstat {
+            display:flex; flex-direction:column; align-items:center;
+            padding:22px 16px; border-right:1px solid var(--border); text-align:center;
+        }
+        .hstat:last-child { border-right:none; }
+        .hstat-num { font-family:'Oswald',sans-serif; font-size:38px; font-weight:700; color:var(--accent); line-height:1; }
+        .hstat-lbl { font-size:12px; color:var(--muted); margin-top:5px; }
+
+        /* ===================== MARQUEE ===================== */
+        .marquee { background:var(--accent); padding:14px 0; overflow:hidden; }
+        .marquee-track { display:flex; animation:scroll 32s linear infinite; white-space:nowrap; }
+        .mitem { display:flex; align-items:center; gap:14px; padding:0 20px; color:#fff; font-size:14px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; }
+        .mdot { width:5px; height:5px; background:rgba(255,255,255,.6); border-radius:50%; flex-shrink:0; }
+        @keyframes scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+        /* ===================== ABOUT ===================== */
+        .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:center; }
+        .about-img-wrap { position:relative; }
+        .about-img { width:100%; height:500px; object-fit:cover; border-radius:14px; background:linear-gradient(135deg,#1e293b,#334155); }
+        .exp-badge {
+            position:absolute; bottom:28px; left:-28px;
+            background:var(--accent); color:#fff; padding:22px 26px; border-radius:12px;
+            display:flex; align-items:center; gap:14px;
+            box-shadow:0 20px 40px rgba(249,115,22,.35);
+        }
+        .exp-num { font-family:'Oswald',sans-serif; font-size:44px; font-weight:700; line-height:1; }
+        .exp-text { font-size:14px; font-weight:600; line-height:1.4; opacity:.9; }
+        .checks { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:24px 0; }
+        .check { display:flex; align-items:center; gap:10px; font-size:14px; font-weight:500; }
+        .check-ic {
+            width:20px; height:20px; border-radius:50%;
+            background:rgba(249,115,22,.1); border:1px solid rgba(249,115,22,.3);
+            display:flex; align-items:center; justify-content:center;
+            color:var(--accent); font-size:10px; flex-shrink:0;
+        }
+        .about-stats { display:flex; gap:36px; padding:24px 0; border-top:1px solid var(--gray-light); border-bottom:1px solid var(--gray-light); margin:28px 0; }
+        .astat-num { font-family:'Oswald',sans-serif; font-size:30px; font-weight:700; color:var(--accent); }
+        .astat-lbl { font-size:12px; color:var(--gray); }
+
+        /* ===================== SERVICES ===================== */
+        .svc-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:48px; }
+        .svc-card {
+            background:#fff; border:1px solid var(--gray-light); border-radius:12px;
+            padding:32px; transition:all .3s ease; cursor:pointer; position:relative; overflow:hidden;
+        }
+        .svc-card::after {
+            content:''; position:absolute; bottom:0; left:0; right:0; height:3px;
+            background:var(--accent); transform:scaleX(0); transition:transform .3s;
+        }
+        .svc-card:hover { box-shadow:0 20px 40px rgba(0,0,0,.07); transform:translateY(-5px); border-color:rgba(249,115,22,.2); }
+        .svc-card:hover::after { transform:scaleX(1); }
+        .svc-icon {
+            width:54px; height:54px; border-radius:12px; display:flex; align-items:center;
+            justify-content:center; font-size:24px; margin-bottom:18px;
+            background:rgba(249,115,22,.07); border:1px solid rgba(249,115,22,.15);
+        }
+        .svc-title { font-size:19px; font-weight:600; margin-bottom:10px; color:var(--text); }
+        .svc-desc { font-size:14px; color:var(--gray); line-height:1.75; }
+        .svc-lnk { display:inline-flex; align-items:center; gap:6px; color:var(--accent); font-size:13px; font-weight:600; margin-top:14px; transition:gap .2s; }
+        .svc-card:hover .svc-lnk { gap:10px; }
+
+        /* ===================== PROCESS ===================== */
+        .process-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:48px; position:relative; }
+        .pstep { text-align:center; padding:32px 24px; }
+        .pnum {
+            width:66px; height:66px; background:var(--accent); color:#fff; border-radius:50%;
+            display:flex; align-items:center; justify-content:center; margin:0 auto 22px;
+            font-family:'Oswald',sans-serif; font-size:28px; font-weight:700; position:relative; z-index:1;
+        }
+        .ptitle { font-size:21px; font-weight:600; margin-bottom:12px; }
+        .pdesc { font-size:15px; color:var(--gray); line-height:1.75; }
+
+        /* ===================== GALLERY ===================== */
+        .gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:240px 240px; gap:14px; margin-top:48px; }
+        .gitem { position:relative; overflow:hidden; border-radius:10px; cursor:pointer; background:linear-gradient(135deg,#1e293b,#334155); }
+        .gitem:first-child { grid-row:1/3; }
+        .gitem:first-child .gimg { height:100%; }
+        .gimg { width:100%; height:240px; object-fit:cover; transition:transform .45s ease; }
+        .gitem:hover .gimg { transform:scale(1.07); }
+        .govl {
+            position:absolute; inset:0; opacity:0; transition:opacity .3s;
+            background:linear-gradient(to top, rgba(13,17,23,.8) 0%, transparent 55%);
+            display:flex; align-items:flex-end; padding:18px;
+        }
+        .gitem:hover .govl { opacity:1; }
+        .glbl { color:#fff; font-size:14px; font-weight:600; }
+
+        /* ===================== WHY US ===================== */
+        .why-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:48px; }
+        .why-card {
+            padding:34px; border-radius:12px; text-align:center;
+            background:rgba(255,255,255,.04); border:1px solid var(--border);
+        }
+        .why-ico { font-size:42px; margin-bottom:16px; }
+        .why-title { font-size:20px; font-weight:600; color:#fff; margin-bottom:10px; }
+        .why-desc { font-size:14px; color:rgba(255,255,255,.58); line-height:1.75; }
+
+        /* ===================== TESTIMONIALS ===================== */
+        .test-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:48px; }
+        .tcard { background:#fff; border:1px solid var(--gray-light); border-radius:12px; padding:32px; }
+        .tcard.featured { background:var(--accent); border-color:var(--accent); }
+        .stars { display:flex; gap:3px; margin-bottom:16px; font-size:15px; color:#FBBF24; }
+        .tcard.featured .stars { color:rgba(255,255,255,.85); }
+        .tquote { font-size:15px; line-height:1.8; color:var(--text); margin-bottom:24px; }
+        .tcard.featured .tquote { color:rgba(255,255,255,.9); }
+        .tauthor { display:flex; align-items:center; gap:12px; }
+        .tavatar { width:48px; height:48px; border-radius:50%; object-fit:cover; background:#334155; }
+        .tname { font-weight:700; font-size:15px; color:var(--text); }
+        .tcard.featured .tname { color:#fff; }
+        .tloc { font-size:13px; color:var(--gray); }
+        .tcard.featured .tloc { color:rgba(255,255,255,.7); }
+
+        /* ===================== PRICING ===================== */
+        .price-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:48px; }
+        .pcard {
+            border:1px solid var(--gray-light); border-radius:16px;
+            padding:36px; background:#fff; position:relative; transition:all .3s;
+        }
+        .pcard:hover { box-shadow:0 20px 40px rgba(0,0,0,.08); }
+        .pcard.pop { background:var(--primary); border-color:var(--accent); color:#fff; }
+        .pop-tag {
+            position:absolute; top:16px; right:16px;
+            background:var(--accent); color:#fff; font-size:11px;
+            font-weight:700; text-transform:uppercase; letter-spacing:.05em;
+            padding:4px 10px; border-radius:100px;
+        }
+        .ptier { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--accent); margin-bottom:6px; }
+        .pname { font-size:24px; font-weight:700; margin-bottom:8px; }
+        .pcard.pop .pname { color:#fff; }
+        .pdescription { font-size:14px; color:var(--gray); line-height:1.6; padding-bottom:22px; border-bottom:1px solid var(--gray-light); margin-bottom:22px; }
+        .pcard.pop .pdescription { color:rgba(255,255,255,.55); border-color:var(--border); }
+        .pfeat { display:flex; flex-direction:column; gap:12px; margin-bottom:28px; }
+        .pfitem { display:flex; align-items:center; gap:10px; font-size:14px; color:var(--text); }
+        .pcard.pop .pfitem { color:rgba(255,255,255,.82); }
+        .pfcheck { width:18px; height:18px; background:rgba(249,115,22,.1); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--accent); font-size:10px; flex-shrink:0; }
+
+        /* ===================== FAQ ===================== */
+        .faq-wrap { max-width:800px; margin:48px auto 0; }
+        .faq-item { border:1px solid var(--gray-light); border-radius:10px; margin-bottom:12px; overflow:hidden; }
+        .faq-q {
+            display:flex; justify-content:space-between; align-items:center;
+            padding:20px 24px; cursor:pointer; font-weight:600; font-size:16px;
+            color:var(--text); transition:background .2s; user-select:none;
+        }
+        .faq-q:hover { background:var(--light); }
+        .faq-item.open .faq-q { background:rgba(249,115,22,.04); color:var(--accent); }
+        .faq-toggle {
+            width:28px; height:28px; background:var(--light); border-radius:50%;
+            display:flex; align-items:center; justify-content:center;
+            font-size:18px; color:var(--accent); flex-shrink:0; transition:all .3s;
+        }
+        .faq-item.open .faq-toggle { background:var(--accent); color:#fff; transform:rotate(45deg); }
+        .faq-a { display:none; padding:0 24px 20px; font-size:15px; line-height:1.8; color:var(--gray); }
+        .faq-item.open .faq-a { display:block; }
+
+        /* ===================== CTA / CONTACT ===================== */
+        .cta-section { background:var(--primary); position:relative; overflow:hidden; }
+        .cta-bg { position:absolute; inset:0; background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1920&q=80'); background-size:cover; background-position:center; opacity:.08; }
+        .cta-inner { position:relative; z-index:2; display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+        .cta-h { font-size:clamp(34px,4vw,54px); font-weight:700; color:#fff; text-transform:uppercase; line-height:1.1; }
+        .cta-h span { color:var(--accent); }
+        .cta-sub { margin-top:16px; color:rgba(255,255,255,.58); font-size:16px; line-height:1.75; }
+        .cta-contact { display:flex; flex-direction:column; gap:18px; margin-top:32px; }
+        .cinfo { display:flex; align-items:center; gap:14px; }
+        .cinfo-icon { width:44px; height:44px; background:rgba(249,115,22,.12); border:1px solid rgba(249,115,22,.25); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+        .cinfo-label { font-size:12px; color:var(--muted); font-weight:500; }
+        .cinfo-val { font-size:17px; color:#fff; font-weight:700; }
+
+        /* FORM */
+        .cta-form { background:#fff; border-radius:16px; padding:36px; }
+        .form-title { font-family:'Oswald',sans-serif; font-size:22px; font-weight:700; margin-bottom:20px; }
+        .form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+        .fg { margin-bottom:14px; }
+        .flabel { display:block; font-size:13px; font-weight:600; margin-bottom:7px; color:var(--text); }
+        .finput, .fselect {
+            width:100%; padding:12px 14px; border:1.5px solid var(--gray-light);
+            border-radius:8px; font-size:14px; font-family:inherit; color:var(--text);
+            transition:border-color .2s; outline:none; background:#fff;
+        }
+        .finput:focus, .fselect:focus { border-color:var(--accent); }
+        .form-submit { width:100%; padding:15px; font-size:15px; margin-top:4px; }
+        .form-privacy { font-size:12px; color:var(--muted); text-align:center; margin-top:10px; }
+
+        /* ===================== FOOTER ===================== */
+        .footer { background:#060B14; color:rgba(255,255,255,.55); padding:60px 0 0; }
+        .footer-grid { display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:44px; padding-bottom:48px; border-bottom:1px solid var(--border); }
+        .footer-about p { font-size:14px; line-height:1.8; margin-top:16px; max-width:280px; }
+        .fcol h4 { font-size:15px; font-weight:700; color:#fff; margin-bottom:16px; }
+        .flinks { display:flex; flex-direction:column; gap:10px; }
+        .flinks a { font-size:14px; transition:color .2s; }
+        .flinks a:hover { color:var(--accent); }
+        .fcontact-item { display:flex; align-items:flex-start; gap:10px; margin-bottom:12px; font-size:14px; }
+        .fcontact-item .fi { color:var(--accent); font-size:15px; flex-shrink:0; margin-top:1px; }
+        .socials { display:flex; gap:10px; margin-top:20px; }
+        .soc {
+            width:36px; height:36px; background:rgba(255,255,255,.05);
+            border:1px solid var(--border); border-radius:8px;
+            display:flex; align-items:center; justify-content:center;
+            font-size:13px; font-weight:700; color:rgba(255,255,255,.7);
+            transition:all .2s; cursor:pointer;
+        }
+        .soc:hover { background:var(--accent); border-color:var(--accent); color:#fff; }
+        .footer-bottom { display:flex; justify-content:space-between; align-items:center; padding:20px 0; font-size:13px; }
+        .fbot-links { display:flex; gap:22px; }
+        .fbot-links a:hover { color:#fff; }
+    </style>
+</head>
+<body>
+
+<!-- ==================== TOP BAR ==================== -->
+<div class="topbar">
+    <div class="container">
+        <div class="topbar-left">
+            <a href="#"><span>📍</span> Serving the Greater Metro Area</a>
+            <a href="#"><span>🕐</span> Mon–Sat: 7AM – 6PM</a>
+        </div>
+        <div class="topbar-right">
+            <a href="tel:+18005550175"><span>📞</span> (800) 555-0175</a>
+            <a href="mailto:info@peakproroofing.com"><span>✉</span> info@peakproroofing.com</a>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== NAVIGATION ==================== -->
+<nav class="nav">
+    <div class="container">
+        <div class="nav-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">🏠</div>
+                PEAK <span>PRO</span> ROOFING
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-right">
+                <a href="tel:+18005550175" class="nav-phone">📞 (800) 555-0175</a>
+                <a href="#contact" class="btn btn-orange">Free Estimate</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grad"></div>
+    <div class="hero-inner">
+        <div class="hero-badge">
+            <div class="badge-dot"></div>
+            #1 Rated Roofing Contractor in the Metro Area
+        </div>
+        <h1>Protecting<br>Your Home<br><span>Starts at the Top</span></h1>
+        <p class="hero-sub">From emergency repairs to complete roof replacements — Peak Pro delivers craftsmanship backed by a lifetime warranty. Licensed, insured, and trusted by 2,400+ homeowners.</p>
+        <div class="hero-cta">
+            <a href="#contact" class="btn btn-orange" style="font-size:16px;padding:16px 34px;">Get Free Estimate →</a>
+            <a href="#portfolio" class="btn btn-ghost" style="font-size:16px;padding:16px 34px;">View Our Work</a>
+        </div>
+        <div class="hero-trust">
+            <div class="trust-pill">
+                <div class="trust-icon">⭐</div>
+                <div>
+                    <div class="trust-label">4.9 / 5 Rating</div>
+                    <div class="trust-sub">650+ Google Reviews</div>
+                </div>
+            </div>
+            <div class="trust-pill">
+                <div class="trust-icon">🛡️</div>
+                <div>
+                    <div class="trust-label">Licensed & Insured</div>
+                    <div class="trust-sub">Fully Certified</div>
+                </div>
+            </div>
+            <div class="trust-pill">
+                <div class="trust-icon">🔨</div>
+                <div>
+                    <div class="trust-label">Lifetime Warranty</div>
+                    <div class="trust-sub">All Installations</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-statsbar">
+        <div class="container">
+            <div class="hstat">
+                <div class="hstat-num">20+</div>
+                <div class="hstat-lbl">Years of Experience</div>
+            </div>
+            <div class="hstat">
+                <div class="hstat-num">2,400+</div>
+                <div class="hstat-lbl">Roofs Completed</div>
+            </div>
+            <div class="hstat">
+                <div class="hstat-num">100%</div>
+                <div class="hstat-lbl">Satisfaction Rate</div>
+            </div>
+            <div class="hstat">
+                <div class="hstat-num">24/7</div>
+                <div class="hstat-lbl">Emergency Service</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== MARQUEE ==================== -->
+<div class="marquee">
+    <div class="marquee-track">
+        <div class="mitem">Roof Installation <div class="mdot"></div></div>
+        <div class="mitem">Shingle Replacement <div class="mdot"></div></div>
+        <div class="mitem">Storm Damage Repair <div class="mdot"></div></div>
+        <div class="mitem">Flat Roofing <div class="mdot"></div></div>
+        <div class="mitem">Gutter Services <div class="mdot"></div></div>
+        <div class="mitem">Emergency Repairs <div class="mdot"></div></div>
+        <div class="mitem">Roof Inspections <div class="mdot"></div></div>
+        <div class="mitem">Metal Roofing <div class="mdot"></div></div>
+        <div class="mitem">Roof Installation <div class="mdot"></div></div>
+        <div class="mitem">Shingle Replacement <div class="mdot"></div></div>
+        <div class="mitem">Storm Damage Repair <div class="mdot"></div></div>
+        <div class="mitem">Flat Roofing <div class="mdot"></div></div>
+        <div class="mitem">Gutter Services <div class="mdot"></div></div>
+        <div class="mitem">Emergency Repairs <div class="mdot"></div></div>
+        <div class="mitem">Roof Inspections <div class="mdot"></div></div>
+        <div class="mitem">Metal Roofing <div class="mdot"></div></div>
+    </div>
+</div>
+
+<!-- ==================== ABOUT ==================== -->
+<section class="section" id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-img-wrap">
+                <img class="about-img"
+                    src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80"
+                    alt="Peak Pro Roofing crew on the job"
+                    onerror="this.style.background='linear-gradient(135deg,#1e293b 0%,#334155 100%)'; this.removeAttribute('src')">
+                <div class="exp-badge">
+                    <div class="exp-num">20</div>
+                    <div class="exp-text">Years of<br>Excellence</div>
+                </div>
+            </div>
+            <div>
+                <div class="tag">About Us</div>
+                <h2 class="sec-title">Built on <span>Skill</span>,<br>Driven by Trust</h2>
+                <p class="sec-sub">Since 2004, Peak Pro Roofing has protected homes and businesses across the metro area. We combine expert craftsmanship with premium materials to deliver roofing solutions that stand the test of time.</p>
+                <div class="checks">
+                    <div class="check"><div class="check-ic">✓</div>Licensed &amp; Insured</div>
+                    <div class="check"><div class="check-ic">✓</div>Free Inspections</div>
+                    <div class="check"><div class="check-ic">✓</div>Lifetime Warranty</div>
+                    <div class="check"><div class="check-ic">✓</div>Insurance Claim Help</div>
+                    <div class="check"><div class="check-ic">✓</div>Transparent Pricing</div>
+                    <div class="check"><div class="check-ic">✓</div>24/7 Emergency Line</div>
+                </div>
+                <div class="about-stats">
+                    <div>
+                        <div class="astat-num">2,400+</div>
+                        <div class="astat-lbl">Projects Done</div>
+                    </div>
+                    <div>
+                        <div class="astat-num">4.9★</div>
+                        <div class="astat-lbl">Average Rating</div>
+                    </div>
+                    <div>
+                        <div class="astat-num">98%</div>
+                        <div class="astat-lbl">Repeat Customers</div>
+                    </div>
+                </div>
+                <a href="#contact" class="btn btn-orange">Request an Inspection →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== SERVICES ==================== -->
+<section class="section section-light" id="services">
+    <div class="container">
+        <div style="text-align:center">
+            <div class="tag" style="justify-content:center">What We Do</div>
+            <h2 class="sec-title">Our <span>Roofing</span> Services</h2>
+            <p class="sec-sub" style="margin:0 auto">Whatever your roof needs — from a quick repair to a complete system replacement — our certified crews deliver excellence every time.</p>
+        </div>
+        <div class="svc-grid">
+            <div class="svc-card">
+                <div class="svc-icon">🏠</div>
+                <div class="svc-title">Roof Installation</div>
+                <p class="svc-desc">Full installations using GAF, Owens Corning, and CertainTeed materials. We build roofs engineered to last 30+ years.</p>
+                <a href="#contact" class="svc-lnk">Learn More →</a>
+            </div>
+            <div class="svc-card">
+                <div class="svc-icon">🔧</div>
+                <div class="svc-title">Roof Repair</div>
+                <p class="svc-desc">Missing shingles, cracked flashing, active leaks — our crew diagnoses and fixes any issue fast and affordably.</p>
+                <a href="#contact" class="svc-lnk">Learn More →</a>
+            </div>
+            <div class="svc-card">
+                <div class="svc-icon">🌩️</div>
+                <div class="svc-title">Storm Damage</div>
+                <p class="svc-desc">Hail and wind damage experts. We document all damage and work directly with your insurance adjuster.</p>
+                <a href="#contact" class="svc-lnk">Learn More →</a>
+            </div>
+            <div class="svc-card">
+                <div class="svc-icon">🏭</div>
+                <div class="svc-title">Commercial Roofing</div>
+                <p class="svc-desc">TPO, EPDM, and modified bitumen flat systems for commercial properties of every size and complexity.</p>
+                <a href="#contact" class="svc-lnk">Learn More →</a>
+            </div>
+            <div class="svc-card">
+                <div class="svc-icon">⚡</div>
+                <div class="svc-title">Emergency Repairs</div>
+                <p class="svc-desc">24/7 response for active leaks and sudden damage. Our rapid-response crew is on your roof within hours.</p>
+                <a href="#contact" class="svc-lnk">Learn More →</a>
+            </div>
+            <div class="svc-card">
+                <div class="svc-icon">🔍</div>
+                <div class="svc-title">Roof Inspections</div>
+                <p class="svc-desc">Thorough 50-point inspections for buyers, sellers, or annual maintenance. Detailed written reports included.</p>
+                <a href="#contact" class="svc-lnk">Learn More →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== PROCESS ==================== -->
+<section class="section">
+    <div class="container">
+        <div style="text-align:center">
+            <div class="tag" style="justify-content:center">How It Works</div>
+            <h2 class="sec-title">Our Simple <span>3-Step</span> Process</h2>
+            <p class="sec-sub" style="margin:0 auto">We make roofing completely stress-free from the first call to final cleanup.</p>
+        </div>
+        <div class="process-grid">
+            <div class="pstep">
+                <div class="pnum">01</div>
+                <div class="ptitle">Free Inspection &amp; Quote</div>
+                <p class="pdesc">We come to you, assess your roof thoroughly, and provide a detailed written estimate — completely free, zero pressure.</p>
+            </div>
+            <div class="pstep">
+                <div class="pnum">02</div>
+                <div class="ptitle">Scheduled Installation</div>
+                <p class="pdesc">Our certified crew arrives on time, protects your landscaping and property, and completes the job with zero shortcuts.</p>
+            </div>
+            <div class="pstep">
+                <div class="pnum">03</div>
+                <div class="ptitle">Final Walkthrough</div>
+                <p class="pdesc">We inspect every inch with you, clean up completely, and hand over your warranty documentation on the spot.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== PORTFOLIO ==================== -->
+<section class="section section-light" id="portfolio">
+    <div class="container">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:0">
+            <div>
+                <div class="tag">Our Work</div>
+                <h2 class="sec-title">Proud to Showcase<br>Our <span>Projects</span></h2>
+            </div>
+            <a href="#contact" class="btn btn-orange">View All Projects →</a>
+        </div>
+        <div class="gallery-grid">
+            <div class="gitem">
+                <img class="gimg" style="height:100%"
+                    src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=700&q=80"
+                    alt="Complete roof replacement"
+                    onerror="this.style.background='linear-gradient(135deg,#1e293b,#374151)';this.removeAttribute('src')">
+                <div class="govl"><div class="glbl">Complete Replacement — Oak Grove</div></div>
+            </div>
+            <div class="gitem">
+                <img class="gimg"
+                    src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?auto=format&fit=crop&w=700&q=80"
+                    alt="New construction roofing"
+                    onerror="this.style.background='linear-gradient(135deg,#374151,#4b5563)';this.removeAttribute('src')">
+                <div class="govl"><div class="glbl">New Construction — Riverside</div></div>
+            </div>
+            <div class="gitem">
+                <img class="gimg"
+                    src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=700&q=80"
+                    alt="Modern home roofing"
+                    onerror="this.style.background='linear-gradient(135deg,#4b5563,#6b7280)';this.removeAttribute('src')">
+                <div class="govl"><div class="glbl">Architectural Shingles — Maple Dr</div></div>
+            </div>
+            <div class="gitem">
+                <img class="gimg"
+                    src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=700&q=80"
+                    alt="Beautiful residential roof"
+                    onerror="this.style.background='linear-gradient(135deg,#374151,#1e293b)';this.removeAttribute('src')">
+                <div class="govl"><div class="glbl">Storm Restore — Northside</div></div>
+            </div>
+            <div class="gitem">
+                <img class="gimg"
+                    src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=700&q=80"
+                    alt="Premium home exterior"
+                    onerror="this.style.background='linear-gradient(135deg,#1e3a5f,#2d5986)';this.removeAttribute('src')">
+                <div class="govl"><div class="glbl">Metal Roof — Park Heights</div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== WHY US ==================== -->
+<section class="section section-dark">
+    <div class="container">
+        <div style="text-align:center">
+            <div class="tag" style="justify-content:center">Why Choose Us</div>
+            <h2 class="sec-title" style="color:#fff">The Right Roofer <span>Makes All the Difference</span></h2>
+        </div>
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="why-ico">🏆</div>
+                <div class="why-title">Award-Winning Quality</div>
+                <p class="why-desc">GAF Master Elite certified — earned by only 3% of contractors nationwide. We hold ourselves to the highest standard on every single job.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-ico">💬</div>
+                <div class="why-title">Radical Transparency</div>
+                <p class="why-desc">You'll always know what's happening, why, and what it costs. No surprise charges, no upsells, no fine print — ever.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-ico">🛡️</div>
+                <div class="why-title">Rock-Solid Warranty</div>
+                <p class="why-desc">Our lifetime workmanship warranty is fully transferable if you sell your home — a genuine selling feature that adds real resale value.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== TESTIMONIALS ==================== -->
+<section class="section">
+    <div class="container">
+        <div style="text-align:center">
+            <div class="tag" style="justify-content:center">Testimonials</div>
+            <h2 class="sec-title">What Our <span>Customers</span> Say</h2>
+        </div>
+        <div class="test-grid">
+            <div class="tcard">
+                <div class="stars">★★★★★</div>
+                <p class="tquote">"Peak Pro replaced our entire roof in a single day. The crew was professional, fast, and left the yard spotless. Our home looks incredible — should have done this years ago."</p>
+                <div class="tauthor">
+                    <img class="tavatar"
+                        src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80"
+                        alt="Marcus T."
+                        onerror="this.style.background='#334155';this.removeAttribute('src')">
+                    <div>
+                        <div class="tname">Marcus T.</div>
+                        <div class="tloc">Riverside Heights</div>
+                    </div>
+                </div>
+            </div>
+            <div class="tcard featured">
+                <div class="stars">★★★★★</div>
+                <p class="tquote">"After a hailstorm destroyed our roof, Peak Pro handled everything — including fighting our insurance company. I didn't have to lift a finger. Absolutely incredible service."</p>
+                <div class="tauthor">
+                    <img class="tavatar"
+                        src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80"
+                        alt="Jennifer K."
+                        onerror="this.style.background='#ea6c0c';this.removeAttribute('src')">
+                    <div>
+                        <div class="tname">Jennifer K.</div>
+                        <div class="tloc">Oakwood Estates</div>
+                    </div>
+                </div>
+            </div>
+            <div class="tcard">
+                <div class="stars">★★★★★</div>
+                <p class="tquote">"I got 5 quotes and Peak Pro wasn't the cheapest — but their warranty, professionalism, and materials were clearly superior. Best investment I've made in this house."</p>
+                <div class="tauthor">
+                    <img class="tavatar"
+                        src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=100&q=80"
+                        alt="David R."
+                        onerror="this.style.background='#334155';this.removeAttribute('src')">
+                    <div>
+                        <div class="tname">David R.</div>
+                        <div class="tloc">Pine Forest</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== PRICING ==================== -->
+<section class="section section-light" id="pricing">
+    <div class="container">
+        <div style="text-align:center">
+            <div class="tag" style="justify-content:center">Pricing</div>
+            <h2 class="sec-title">Choose the Right <span>Plan</span> for You</h2>
+            <p class="sec-sub" style="margin:0 auto">All plans start with a free inspection and no-pressure estimate. Final pricing depends on roof size and materials selected.</p>
+        </div>
+        <div class="price-grid">
+            <div class="pcard">
+                <div class="ptier">Starter</div>
+                <div class="pname">Essential Repair</div>
+                <p class="pdescription">Ideal for minor repairs, spot shingle replacement, or a routine annual inspection.</p>
+                <ul class="pfeat">
+                    <li class="pfitem"><div class="pfcheck">✓</div>Free 50-Point Inspection</li>
+                    <li class="pfitem"><div class="pfcheck">✓</div>Shingle Repair / Replacement</li>
+                    <li class="pfitem"><div class="pfcheck">✓</div>Flashing &amp; Seal Repairs</li>
+                    <li class="pfitem"><div class="pfcheck">✓</div>Gutter Realignment</li>
+                    <li class="pfitem"><div class="pfcheck">✓</div>2-Year Workmanship Warranty</li>
+                </ul>
+                <a href="#contact" class="btn btn-dark" style="width:100%;justify-content:center;">Get a Quote</a>
+            </div>
+            <div class="pcard pop">
+                <div class="pop-tag">Most Popular</div>
+                <div class="ptier">Complete</div>
+                <div class="pname">Full Replacement</div>
+                <p class="pdescription">Best for homes needing a full tear-off and re-roof with architectural shingles.</p>
+                <ul class="pfeat">
+                    <li class="pfitem"><div class="pfcheck" style="background:rgba(249,115,22,.2)">✓</div>Everything in Essential</li>
+                    <li class="pfitem"><div class="pfcheck" style="background:rgba(249,115,22,.2)">✓</div>Full Tear-Off &amp; Disposal</li>
+                    <li class="pfitem"><div class="pfcheck" style="background:rgba(249,115,22,.2)">✓</div>New Decking if Needed</li>
+                    <li class="pfitem"><div class="pfcheck" style="background:rgba(249,115,22,.2)">✓</div>Premium Architectural Shingles</li>
+                    <li class="pfitem"><div class="pfcheck" style="background:rgba(249,115,22,.2)">✓</div>Insurance Claim Support</li>
+                    <li class="pfitem"><div class="pfcheck" style="background:rgba(249,115,22,.2)">✓</div>Lifetime Workmanship Warranty</li>
+                </ul>
+                <a href="#contact" class="btn btn-orange" style="width:100%;justify-content:center;">Get a Quote</a>
+            </div>
+            <div class="pcard">
+                <div class="ptier">Premium</div>
+                <div class="pname">Metal &amp; Custom</div>
+                <p class="pdescription">For homeowners wanting the ultimate in longevity with metal, slate, or designer systems.</p>
+                <ul class="pfeat">
+                    <li class="pfitem"><div class="pfcheck">✓</div>Everything in Complete</li>
+                    <li class="pfitem"><div class="pfcheck">✓</div>Metal or Slate Options</li>
+                    <li class="pfitem"><div class="pfcheck">✓</div>Solar-Ready Preparation</li>
+                    <li class="pfitem"><div class="pfcheck">✓</div>Skylight Installation</li>
+                    <li class="pfitem"><div class="pfcheck">✓</div>Transferable Warranty</li>
+                </ul>
+                <a href="#contact" class="btn btn-dark" style="width:100%;justify-content:center;">Get a Quote</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== FAQ ==================== -->
+<section class="section" id="faq">
+    <div class="container">
+        <div style="text-align:center">
+            <div class="tag" style="justify-content:center">FAQ</div>
+            <h2 class="sec-title">Common <span>Questions</span></h2>
+        </div>
+        <div class="faq-wrap">
+            <div class="faq-item open">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    How long does a full roof replacement take?
+                    <div class="faq-toggle">+</div>
+                </div>
+                <div class="faq-a">Most residential replacements are completed in a single day. Larger homes or complex roof systems may take 2–3 days. We'll give you an accurate timeline during your free inspection so there are no surprises.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    Do you help with insurance claims?
+                    <div class="faq-toggle">+</div>
+                </div>
+                <div class="faq-a">Yes — this is one of our specialties. Our team works directly with insurance adjusters, documents all damage, provides required reports, and advocates on your behalf to maximize your claim payout.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    What roofing materials do you recommend?
+                    <div class="faq-toggle">+</div>
+                </div>
+                <div class="faq-a">For most homes, architectural asphalt shingles offer the best balance of cost, durability, and aesthetics with a 25–30 year lifespan. We also install metal, slate, TPO, EPDM, and designer shingle systems depending on your goals and budget.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    What warranty comes with a new roof?
+                    <div class="faq-toggle">+</div>
+                </div>
+                <div class="faq-a">All full replacements include our lifetime workmanship warranty — transferable if you sell your home. Manufacturer material warranties (25–50 years depending on product) are also registered in your name at installation.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    Do I need to be home during installation?
+                    <div class="faq-toggle">+</div>
+                </div>
+                <div class="faq-a">Not necessarily. As long as we have access to the property, our crew can complete the job without you present. We send progress photos throughout the day and schedule a walkthrough at your convenience when complete.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    How do I know if I need repair or full replacement?
+                    <div class="faq-toggle">+</div>
+                </div>
+                <div class="faq-a">Our free inspection will tell you definitively. Generally: roofs under 15 years old with isolated damage are good candidates for repair. Roofs over 20 years or with widespread wear are usually more cost-effective to replace outright — we'll be honest with you either way.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== CTA / CONTACT ==================== -->
+<section class="section cta-section" id="contact">
+    <div class="cta-bg"></div>
+    <div class="container">
+        <div class="cta-inner">
+            <div>
+                <div class="tag">Get Started Today</div>
+                <div class="cta-h">Ready for a <span>Roof</span><br>You Can Trust?</div>
+                <p class="cta-sub">Get your free, no-obligation estimate today. Our team responds within 2 hours during business hours — often much faster.</p>
+                <div class="cta-contact">
+                    <div class="cinfo">
+                        <div class="cinfo-icon">📞</div>
+                        <div>
+                            <div class="cinfo-label">Call Us Directly</div>
+                            <div class="cinfo-val">(800) 555-0175</div>
+                        </div>
+                    </div>
+                    <div class="cinfo">
+                        <div class="cinfo-icon">✉</div>
+                        <div>
+                            <div class="cinfo-label">Email Us Anytime</div>
+                            <div class="cinfo-val" style="font-size:15px">info@peakproroofing.com</div>
+                        </div>
+                    </div>
+                    <div class="cinfo">
+                        <div class="cinfo-icon">📍</div>
+                        <div>
+                            <div class="cinfo-label">Service Area</div>
+                            <div class="cinfo-val" style="font-size:14px">Greater Metro Area &amp; Surrounding Counties</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cta-form">
+                <div class="form-title">Request a Free Estimate</div>
+                <div class="form-row">
+                    <div class="fg">
+                        <label class="flabel">First Name</label>
+                        <input type="text" class="finput" placeholder="John">
+                    </div>
+                    <div class="fg">
+                        <label class="flabel">Last Name</label>
+                        <input type="text" class="finput" placeholder="Smith">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="fg">
+                        <label class="flabel">Phone Number</label>
+                        <input type="tel" class="finput" placeholder="(555) 000-0000">
+                    </div>
+                    <div class="fg">
+                        <label class="flabel">Email Address</label>
+                        <input type="email" class="finput" placeholder="john@email.com">
+                    </div>
+                </div>
+                <div class="fg">
+                    <label class="flabel">Service Needed</label>
+                    <select class="fselect">
+                        <option value="">Select a service...</option>
+                        <option>Roof Inspection</option>
+                        <option>Roof Repair</option>
+                        <option>Full Roof Replacement</option>
+                        <option>Storm Damage</option>
+                        <option>Commercial Roofing</option>
+                        <option>Emergency Service</option>
+                        <option>Metal / Custom Roof</option>
+                    </select>
+                </div>
+                <div class="fg">
+                    <label class="flabel">Property Address</label>
+                    <input type="text" class="finput" placeholder="123 Main St, City, State">
+                </div>
+                <button class="btn btn-orange form-submit" onclick="alert('Thank you! A Peak Pro specialist will contact you within 2 hours.')">
+                    Submit Free Estimate Request →
+                </button>
+                <p class="form-privacy">🔒 We respect your privacy. Your info is never shared or sold.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="fcol">
+                <a href="#" class="logo" style="display:inline-flex">
+                    <div class="logo-icon">🏠</div>
+                    PEAK <span>PRO</span> ROOFING
+                </a>
+                <p>Protecting homes and businesses across the metro area since 2004. Licensed, insured, and committed to excellence on every job.</p>
+                <div class="socials">
+                    <div class="soc">f</div>
+                    <div class="soc">in</div>
+                    <div class="soc">ig</div>
+                    <div class="soc">yt</div>
+                </div>
+            </div>
+            <div class="fcol">
+                <h4>Services</h4>
+                <ul class="flinks">
+                    <li><a href="#services">Roof Installation</a></li>
+                    <li><a href="#services">Roof Repair</a></li>
+                    <li><a href="#services">Storm Damage</a></li>
+                    <li><a href="#services">Commercial Roofing</a></li>
+                    <li><a href="#services">Emergency Repairs</a></li>
+                    <li><a href="#services">Roof Inspections</a></li>
+                </ul>
+            </div>
+            <div class="fcol">
+                <h4>Company</h4>
+                <ul class="flinks">
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#portfolio">Our Projects</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#">Reviews</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+            <div class="fcol">
+                <h4>Contact</h4>
+                <div class="fcontact-item"><span class="fi">📞</span><span>(800) 555-0175</span></div>
+                <div class="fcontact-item"><span class="fi">✉</span><span>info@peakproroofing.com</span></div>
+                <div class="fcontact-item"><span class="fi">📍</span><span>123 Commerce Blvd,<br>Metro City, ST 10001</span></div>
+                <div class="fcontact-item"><span class="fi">🕐</span><span>Mon–Sat: 7AM – 6PM<br>Emergency: 24/7</span></div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© 2024 Peak Pro Roofing. All rights reserved.</div>
+            <div class="fbot-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Sitemap</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    function toggleFaq(el) {
+        el.parentElement.classList.toggle('open');
+    }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const t = document.querySelector(a.getAttribute('href'));
+            if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        });
+    });
+
+    // Animate stats when visible
+    function countUp(el, end, suffix) {
+        const dur = 1800, step = end / (dur / 16);
+        let n = 0;
+        const t = setInterval(() => {
+            n = Math.min(n + step, end);
+            el.textContent = (end >= 1000 ? Math.floor(n).toLocaleString() : Math.floor(n)) + suffix;
+            if (n >= end) clearInterval(t);
+        }, 16);
+    }
+
+    const statData = [
+        { el: null, val: 20,   suffix: '+' },
+        { el: null, val: 2400, suffix: '+' },
+        { el: null, val: 100,  suffix: '%' },
+        { el: null, val: 24,   suffix: '/7' },
+    ];
+
+    const hnums = document.querySelectorAll('.hstat-num');
+    hnums.forEach((el, i) => { if (statData[i]) statData[i].el = el; });
+
+    const statsObs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                statData.forEach(d => { if (d.el) countUp(d.el, d.val, d.suffix); });
+                statsObs.disconnect();
+            }
+        });
+    }, { threshold: 0.4 });
+
+    if (hnums[0]) statsObs.observe(hnums[0]);
+
+    // Nav active highlight on scroll
+    const sections = document.querySelectorAll('section[id], div[id]');
+    window.addEventListener('scroll', () => {
+        const pos = window.scrollY + 120;
+        sections.forEach(s => {
+            const link = document.querySelector(`.nav-links a[href="#${s.id}"]`);
+            if (!link) return;
+            if (s.offsetTop <= pos && s.offsetTop + s.offsetHeight > pos) {
+                document.querySelectorAll('.nav-links a').forEach(a => a.style.color = '');
+                link.style.color = '#F97316';
+            }
+        });
+    });
+</script>
+</body>
+</html>
